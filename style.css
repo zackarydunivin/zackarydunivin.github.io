@@ -150,6 +150,45 @@ img {
   line-height: 1.5;
 }
 
+.piece:has(.schematic) {
+  max-width: none;
+}
+
+.piece:has(.schematic) p, .schematic figcaption {
+  max-width: 66ch;
+}
+
+.schematic {
+  margin: 1.25rem 0;
+}
+
+.schematic img {
+  width: 100%;
+  height: auto;
+  margin: 0 0 0.5rem;
+  cursor: zoom-in;
+}
+
+.schematic a {
+  display: block;
+}
+
+.schematic figcaption {
+  margin-top: 0.6rem;
+  line-height: 1.5;
+}
+
+.schematic-comparison {
+  padding-block: 1rem;
+  border-block: 1px solid #50575a;
+}
+
+.schematic-comparison summary {
+  color: #9cdcfe;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
 .back-to-publications {
   display: inline-block;
   margin-top: 1rem;
