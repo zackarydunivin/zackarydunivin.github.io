@@ -50,6 +50,22 @@ async function showReading() {
   }
 }
 
+// Look up the destination so links inside loaded blurbs count the same as menu links.
+function trackBlurbClick(event) {
+  const link = event.target.closest('a[href]');
+  if (!link) return;
+
+  const blurb = pieceLinks.find(item => item.href === link.href);
+  if (blurb?.dataset.analyticsEvent) {
+    window.gtag?.('event', blurb.dataset.analyticsEvent, { send_to: 'G-GJ7JP35W8X' });
+  }
+}
+
+document.addEventListener('click', trackBlurbClick);
+document.addEventListener('auxclick', event => {
+  if (event.button === 1) trackBlurbClick(event);
+});
+
 // A second click on the current piece should still take the reader to it.
 for (const link of pieceLinks) {
   link.addEventListener('click', () => {
