@@ -1,7 +1,5 @@
 html {
   box-sizing: border-box;
-  --bio-column-max: 680px;
-  --papers-column-max: 800px;
   --column-inner-padding: 1.5rem;
 }
 
@@ -202,7 +200,6 @@ img {
 }
 
 .papers {
-  max-width: var(--papers-column-max);
   margin-top: 0px;
   padding: 0px 20px 0 20px;
 }
@@ -247,13 +244,11 @@ img {
 
 .left-side {
   padding-right: var(--column-inner-padding);
-  max-width: var(--bio-column-max);
   box-sizing: border-box;
 }
 
 .right-side {
   padding-left: var(--column-inner-padding);
-  max-width: var(--papers-column-max);
   box-sizing: border-box;
 }
 
@@ -264,14 +259,13 @@ img {
 /* Media Queries */
 @media (min-width: 768px) {
   body {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    max-width: 90rem;
+    margin-inline: auto;
     align-items: flex-start;
-    /* padding: 50px; */
-    /*overflow: hidden; /* Prevents scrolling */
   }
   .left-side {
-    flex: 1;
-    margin-right: 0px;
     position: sticky;
     top: 0;
     align-self: flex-start;
@@ -290,17 +284,11 @@ img {
     box-sizing: border-box;
   }
   .right-side {
-    flex: 2;
+    --reading-inset: clamp(2rem, 3vw, 3rem);
+    padding-inline: var(--reading-inset) calc(var(--reading-inset) + var(--column-inner-padding));
     overflow-y: auto;
     height: 100vh;
     padding-top: 10vh; /* Add padding to the top when wide */
-  }
-
-  /* Let an open piece use spare space once both columns reach their usual limits. */
-  .right-side:has(> .piece:not([hidden])) {
-    --blurb-inset: clamp(2rem, 3vw, 3rem);
-    max-width: max(var(--papers-column-max), calc(100% - var(--bio-column-max)));
-    padding-inline: var(--blurb-inset) calc(var(--blurb-inset) + var(--column-inner-padding));
   }
 
   .piece, .piece:has(.schematic) p, .schematic figcaption {
@@ -314,6 +302,9 @@ img {
     flex-direction: column;
     overflow-y: auto; /* Allows scrolling */
     padding: 0 0; /* Optional padding for the body */
+  }
+  .left-side {
+    max-width: 680px;
   }
   .bio,
   .right-side {
