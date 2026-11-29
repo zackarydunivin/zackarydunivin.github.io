@@ -95,6 +95,66 @@ img {
   text-align: left;
 }
 
+.bits {
+  margin-block: 2rem;
+  text-align: left;
+}
+
+.bits h2 {
+  margin-bottom: 0.5rem;
+  color: #9cdcfe;
+  font: bold 1.25rem 'Chakra Petch', sans-serif;
+}
+
+.bits ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bits li + li {
+  margin-top: 0.3rem;
+}
+
+.bits a, .piece a, #publications-container > a {
+  color: #e5c07b;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.bits a[aria-current="page"], .bits a:hover, .piece a:hover {
+  color: #e06c75;
+}
+
+.piece {
+  max-width: 66ch;
+  margin-bottom: 3rem;
+}
+
+.papers .piece p, .piece ul {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.piece ul {
+  padding-inline-start: 1.5em;
+}
+
+.piece li + li {
+  margin-top: 0.5em;
+}
+
+.piece footer {
+  margin-block: 1.25rem;
+  line-height: 1.5;
+}
+
+.back-to-publications {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
 .papers {
   max-width: 800px;
   margin-top: 0px;
@@ -204,6 +264,13 @@ img {
     height: auto;
     padding: 0 20px 0 20px; /* Add padding to left and right divs on mobile */
   }
+  main.right-side {
+    width: 100%;
+    min-height: 100vh;
+  }
+  #piece-title, #publications-container {
+    scroll-margin-block-start: 1rem;
+  }
 /* Transparent Scholar mark inherits the link's normal and hover colors. */
 .scholar-icon {
   display: inline-block;
@@ -213,4 +280,5 @@ img {
   background-color: currentColor;
   -webkit-mask: url('images/google-scholar-g.svg') center / contain no-repeat;
   mask: url('images/google-scholar-g.svg') center / contain no-repeat;
+}
 }

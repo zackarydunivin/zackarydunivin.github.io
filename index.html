@@ -128,23 +128,24 @@
       <p><span style="color: #e06c75;">I'm on the job market for 2027!</span> If you know of openings that fit my profile, please do reach out.</p>
     </div>
   </div>
-  <div id="publications-container" class="right-side papers"></div>
+  <main class="right-side papers" aria-label="Publications and writing">
+    <div id="publications-container" tabindex="-1"></div>
+    <article class="piece" aria-labelledby="piece-title" hidden>
+      <h2 id="piece-title" tabindex="-1"></h2>
+      <div id="piece-text"></div>
+      <a class="back-to-publications" href="#publications">Back to publications</a>
+    </article>
+  </main>
 
+  <script src="bits/reader.js" defer></script>
   <script>
     // Detect mobile
     function isMobileDevice() {
       return /Mobi|Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     }
   
-    // Load publications, then init links
-    fetch('publications.html')
-      .then(r => { if (!r.ok) throw new Error('Network response was not ok'); return r.text(); })
-      .then(html => {
-        document.getElementById('publications-container').innerHTML = html;
-        if (isMobileDevice()) displayStaticLinks();
-        else initializeOrbitingLinks();
-      })
-      .catch(err => console.error('Error loading publications:', err));
+    if (isMobileDevice()) displayStaticLinks();
+    else initializeOrbitingLinks();
   
     // Static links for mobile
     function displayStaticLinks() {
