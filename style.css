@@ -2,6 +2,7 @@ html {
   box-sizing: border-box;
   --bio-column-max: 680px;
   --papers-column-max: 800px;
+  --column-inner-padding: 1.5rem;
 }
 
 *, *::before, *::after {
@@ -245,13 +246,13 @@ img {
 }
 
 .left-side {
-  padding-right: 1.5rem;      /* inner edge of the left column */
+  padding-right: var(--column-inner-padding);
   max-width: var(--bio-column-max);
   box-sizing: border-box;
 }
 
 .right-side {
-  padding-left: 1.5rem;       /* inner edge of the right column */
+  padding-left: var(--column-inner-padding);
   max-width: var(--papers-column-max);
   box-sizing: border-box;
 }
@@ -297,8 +298,9 @@ img {
 
   /* Let an open piece use spare space once both columns reach their usual limits. */
   .right-side:has(> .piece:not([hidden])) {
+    --blurb-inset: clamp(2rem, 3vw, 3rem);
     max-width: max(var(--papers-column-max), calc(100% - var(--bio-column-max)));
-    padding-inline: clamp(2rem, 3vw, 3rem);
+    padding-inline: var(--blurb-inset) calc(var(--blurb-inset) + var(--column-inner-padding));
   }
 
   .piece, .piece:has(.schematic) p, .schematic figcaption {
