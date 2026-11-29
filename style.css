@@ -298,6 +298,7 @@ img {
   /* Let an open piece use spare space once both columns reach their usual limits. */
   .right-side:has(> .piece:not([hidden])) {
     max-width: max(var(--papers-column-max), calc(100% - var(--bio-column-max)));
+    padding-inline: clamp(2rem, 3vw, 3rem);
   }
 
   .piece, .piece:has(.schematic) p, .schematic figcaption {
