@@ -1,5 +1,7 @@
 html {
   box-sizing: border-box;
+  --bio-column-max: 680px;
+  --papers-column-max: 800px;
 }
 
 *, *::before, *::after {
@@ -134,7 +136,11 @@ img {
 .papers .piece p, .piece ul {
   font-size: 1.1rem;
   line-height: 1.65;
-  text-align: left;
+}
+
+.papers .piece p, .schematic figcaption {
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .piece ul {
@@ -195,7 +201,7 @@ img {
 }
 
 .papers {
-  max-width: 800px;
+  max-width: var(--papers-column-max);
   margin-top: 0px;
   padding: 0px 20px 0 20px;
 }
@@ -240,13 +246,13 @@ img {
 
 .left-side {
   padding-right: 1.5rem;      /* inner edge of the left column */
-  max-width: 680px;         /* keep lines readable */
+  max-width: var(--bio-column-max);
   box-sizing: border-box;
 }
 
 .right-side {
   padding-left: 1.5rem;       /* inner edge of the right column */
-  max-width: 800px;         /* right column often holds lists -> a hair wider */
+  max-width: var(--papers-column-max);
   box-sizing: border-box;
 }
 
@@ -287,6 +293,15 @@ img {
     overflow-y: auto;
     height: 100vh;
     padding-top: 10vh; /* Add padding to the top when wide */
+  }
+
+  /* Let an open piece use spare space once both columns reach their usual limits. */
+  .right-side:has(> .piece:not([hidden])) {
+    max-width: max(var(--papers-column-max), calc(100% - var(--bio-column-max)));
+  }
+
+  .piece, .piece:has(.schematic) p, .schematic figcaption {
+    max-width: none;
   }
 }
 
