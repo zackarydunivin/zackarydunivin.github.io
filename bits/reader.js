@@ -31,7 +31,7 @@ async function showReading() {
   pieceTitle.textContent = selected ? title : '';
   document.title = selected ? title + ' · ' + homeTitle : homeTitle;
 
-  content.textContent = 'Loading…';
+  content.textContent = 'loading…';
   if (selected || location.hash === '#publications') {
     focusReading(selected ? pieceTitle : publications);
   }
