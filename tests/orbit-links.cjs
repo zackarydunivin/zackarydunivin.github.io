@@ -48,15 +48,13 @@ const { chromium } = require('playwright');
       async function checkGeometry(label) {
         const result = await page.evaluate(() => {
           const headshot = document.querySelector('#headshot').getBoundingClientRect();
-          const layer = document.querySelector('#orbit-links').getBoundingClientRect();
           const cv = document.querySelector('.orbit-link').getBoundingClientRect();
           const angle = window.orbitTest.frames * 0.0045;
-          return { origin: [layer.x, layer.y],
+          return {
             actual: [cv.x + cv.width / 2, cv.y + cv.height / 2],
             expected: [headshot.x + headshot.width / 2 + 125 * Math.cos(angle),
               headshot.y + headshot.height / 2 + 60 * Math.sin(angle)] };
         });
-        assert.deepEqual(result.origin, [0, 0]);
         result.actual.forEach((value, i) => assert.ok(Math.abs(value - result.expected[i]) < 0.1, `${label}: orbit follows headshot`));
         assert.deepEqual(errors, []);
         console.log(`PASS DPR ${deviceScaleFactor}: ${label}`);
@@ -71,6 +69,8 @@ const { chromium } = require('playwright');
         document.querySelector('.left-side').style.height = '350px';
         document.querySelector('.left-side').scrollTop = 65;
       });
+      // The browser can move scroll content between animation frames.
+      await checkGeometry('column scroll before the next animation frame');
       await advance();
       await checkGeometry('independent column scrolling');
       await page.evaluate(() => { document.querySelector('h1').style.marginBottom = '70px'; });

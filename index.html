@@ -38,9 +38,17 @@
   <link rel="stylesheet" href="style.css?v=near-black-scrollbars">
     
   <style>
-    /* Native links keep painted labels and browser hit targets together. */
+    .profile-photo {
+      position: relative;
+      width: fit-content;
+      margin: 0 auto 15px;
+    }
+    .profile-photo img {
+      margin: 0;
+    }
+    /* Scroll the links and their hit targets with the headshot. */
     #orbit-links {
-      position: fixed;
+      position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 10;
@@ -109,9 +117,9 @@
   <div class="left-side">
     <div class="bio">
       <h1>zackary okun dunivin</h1>
-      <!-- Keep the original image -->
+      <div class="profile-photo">
         <img src="images/headshot_taipei_apt.png" alt="zackary's headshot" id="headshot">
-      <div style="padding-bottom: 0px;"></div> 
+      </div>
       <div id="links-or-canvas"></div> 
       <div class="ode">
         <p>Human, human, human! Make AI more human.<br>
@@ -186,7 +194,7 @@
       const layer = document.createElement('nav');
       layer.id = 'orbit-links';
       layer.setAttribute('aria-label', 'Profile links');
-      document.body.appendChild(layer);
+      headshot.after(layer);
 
       const links = [
         { char: 'cv', angle: 0, orbit: { a: 125, b: 60, rotation: 0 }, link: 'pdfs/dunivin_CV.pdf' },
@@ -220,9 +228,7 @@
       }
 
       function animate() {
-        const rect = headshot.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
+        const photoRadius = headshot.clientWidth / 2;
         for (const link of links) {
           if (!link.anchor.matches(':hover') && document.activeElement !== link.anchor) {
             link.angle += 0.0045;
@@ -231,15 +237,11 @@
           const sa = Math.sin(link.angle);
           const cr = Math.cos(link.orbit.rotation);
           const sr = Math.sin(link.orbit.rotation);
-          link.x = cx + link.orbit.a * ca * cr - link.orbit.b * sa * sr;
-          link.y = cy + link.orbit.a * ca * sr + link.orbit.b * sa * cr;
-          link.anchor.style.left = link.x + 'px';
-          link.anchor.style.top = link.y + 'px';
-        }
-        // Read after all positions are written, including any font/layout changes.
-        for (const link of links) {
-          const labelRect = link.photoLabel.getBoundingClientRect();
-          link.photoLabel.style.clipPath = `circle(${rect.width / 2 - 3}px at ${cx - labelRect.left}px ${cy - labelRect.top}px)`;
+          const x = link.orbit.a * ca * cr - link.orbit.b * sa * sr;
+          const y = link.orbit.a * ca * sr + link.orbit.b * sa * cr;
+          link.anchor.style.left = `calc(50% + ${x}px)`;
+          link.anchor.style.top = `calc(50% + ${y}px)`;
+          link.photoLabel.style.clipPath = `circle(${photoRadius}px at calc(50% - ${x}px) calc(50% - ${y}px))`;
         }
         requestAnimationFrame(animate);
       }
