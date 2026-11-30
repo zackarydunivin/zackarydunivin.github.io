@@ -1,5 +1,6 @@
 html {
   box-sizing: border-box;
+  --page-background: #1e1e1e;
   --column-inner-padding: 1.5rem;
 }
 
@@ -8,7 +9,7 @@ html {
 }
 
 body {
-  background-color: #1e1e1e; /* Dark gray background */
+  background-color: var(--page-background);
   color: #dcdcdc; /* Slightly brighter gray text */
   font-family: 'Inconsolata', monospace;
   margin: 0;
@@ -265,6 +266,12 @@ img {
     margin-inline: auto;
     align-items: flex-start;
   }
+  .left-side, .right-side {
+    color-scheme: dark;
+    scrollbar-color: #101010 var(--page-background);
+    scrollbar-width: thin;
+  }
+
   .left-side {
     position: sticky;
     top: 0;
@@ -296,6 +303,11 @@ img {
   }
 }
 
+@media (min-width: 768px) and (prefers-contrast: more) {
+  .left-side, .right-side {
+    scrollbar-color: auto;
+  }
+}
 
 @media (max-width: 767px) {
   body {
